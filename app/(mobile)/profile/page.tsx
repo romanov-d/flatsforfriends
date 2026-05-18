@@ -5,7 +5,6 @@ import TopBar from "@/components/TopBar";
 import Avatar from "@/components/Avatar";
 import Link from "next/link";
 import {
-  House,
   Heart,
   Buildings,
   Bell,
@@ -15,10 +14,11 @@ import {
   ChatCircleDots,
   Notepad,
   Plus,
-  type Icon,
 } from "@phosphor-icons/react/dist/ssr";
+import type { ComponentType } from "react";
 
-type Item = { Icon: Icon; label: string; value?: string; badge?: number; href: string };
+type IconType = ComponentType<{ size?: number; weight?: "fill" | "regular" | "bold"; className?: string }>;
+type Item = { Icon: IconType; label: string; value?: string; badge?: number; href: string };
 
 const tenantItems: Item[] = [
   { Icon: Heart, label: "Избранное", value: "3", href: "/favorites" },

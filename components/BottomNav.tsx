@@ -7,10 +7,12 @@ import {
   ChatCircleDots,
   Heart,
   User,
-  type Icon,
 } from "@phosphor-icons/react/dist/ssr";
+import type { ComponentType } from "react";
 
-const tabs: { href: string; label: string; Icon: Icon; badge?: number }[] = [
+type IconType = ComponentType<{ size?: number; weight?: "fill" | "regular" | "bold" }>;
+
+const tabs: { href: string; label: string; Icon: IconType; badge?: number }[] = [
   { href: "/", label: "Лента", Icon: Newspaper },
   { href: "/map", label: "Карта", Icon: MapTrifold },
   { href: "/messages", label: "Чаты", Icon: ChatCircleDots, badge: 8 },

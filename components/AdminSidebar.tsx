@@ -11,10 +11,11 @@ import {
   Gear,
   SignOut,
   Bell,
-  type Icon,
 } from "@phosphor-icons/react/dist/ssr";
+import type { ComponentType } from "react";
 
-type Nav = { href: string; label: string; Icon: Icon; badge?: number };
+type IconType = ComponentType<{ size?: number; weight?: "fill" | "regular" | "bold"; className?: string }>;
+type Nav = { href: string; label: string; Icon: IconType; badge?: number };
 
 const main: Nav[] = [
   { href: "/admin", label: "Дашборд", Icon: SquaresFour },
