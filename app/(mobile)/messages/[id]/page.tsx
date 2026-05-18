@@ -30,7 +30,7 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
         title={chat.name}
         subtitle={chat.online ? "в сети" : "был(а) недавно"}
         back="/messages"
-        avatar={<Avatar name={chat.name} letters={chat.avatar} size={36} />}
+        avatar={<Avatar name={chat.name} letters={chat.avatar} photo={chat.photo} size={36} />}
         right={
           <button className="p-2 text-ton-gray-500">
             <DotsThree size={22} weight="bold" />

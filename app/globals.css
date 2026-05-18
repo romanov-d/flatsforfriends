@@ -49,7 +49,34 @@ html, body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-button { cursor: pointer; }
+button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:active, a:active { transform: scale(0.97); }
+button, a, input, textarea {
+  transition: transform 120ms cubic-bezier(0.2, 0, 0.2, 1),
+              background-color 160ms ease,
+              color 160ms ease,
+              border-color 160ms ease,
+              opacity 160ms ease,
+              box-shadow 160ms ease;
+}
+
+/* Page fade-in */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main, [data-page] { animation: pageIn 220ms cubic-bezier(0.2, 0, 0.2, 1); }
+
+/* Sheet slide-up */
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.sheet-anim { animation: sheetUp 260ms cubic-bezier(0.2, 0, 0.2, 1); }
+
+/* Fade-in overlay */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.fade-in { animation: fadeIn 180ms ease; }
 
 /* Map mock pattern */
 .map-mock {

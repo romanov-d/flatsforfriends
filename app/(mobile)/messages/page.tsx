@@ -40,7 +40,7 @@ export default function MessagesPage() {
               className="flex items-center gap-3 px-3 py-3 rounded-2xl active:bg-ton-gray-50"
             >
               <div className="relative">
-                <Avatar name={c.name} letters={c.avatar} size={52} />
+                <Avatar name={c.name} letters={c.avatar} photo={c.photo} size={52} />
                 {c.online && (
                   <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-ton-green border-2 border-ton-white" />
                 )}

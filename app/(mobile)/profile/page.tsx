@@ -22,21 +22,21 @@ type Item = { Icon: IconType; label: string; value?: string; badge?: number; hre
 
 const tenantItems: Item[] = [
   { Icon: Heart, label: "Избранное", value: "3", href: "/favorites" },
-  { Icon: Eye, label: "История просмотров", value: "24", href: "#" },
-  { Icon: Bell, label: "Подписки на поиск", value: "2", href: "#" },
+  { Icon: Eye, label: "История просмотров", value: "24", href: "/favorites" },
+  { Icon: Bell, label: "Подписки на поиск", value: "2", href: "/search" },
   { Icon: ChatCircleDots, label: "Мои чаты", badge: 8, href: "/messages" },
 ];
 
 const ownerItems: Item[] = [
-  { Icon: Notepad, label: "Мои объявления", value: "2", href: "#" },
+  { Icon: Notepad, label: "Мои объявления", value: "3", href: "/my-listings" },
   { Icon: ChatCircleDots, label: "Сообщения от арендаторов", badge: 4, href: "/messages" },
-  { Icon: Eye, label: "Просмотры за неделю", value: "318", href: "#" },
+  { Icon: Eye, label: "Просмотры за неделю", value: "318", href: "/my-listings" },
 ];
 
 const general: Item[] = [
   { Icon: Buildings, label: "Город", value: "Москва", href: "/cities" },
-  { Icon: Bell, label: "Уведомления", value: "Вкл", href: "#" },
-  { Icon: Globe, label: "Язык", value: "Русский", href: "#" },
+  { Icon: Bell, label: "Уведомления", value: "Вкл", href: "/settings" },
+  { Icon: Globe, label: "Язык", value: "Русский", href: "/settings" },
 ];
 
 export default function ProfilePage() {
@@ -49,17 +49,17 @@ export default function ProfilePage() {
         title="Профиль"
         large
         right={
-          <Link href="#" className="text-ton-blue text-[14px] font-semibold">
+          <Link href="/settings" className="text-ton-blue text-[14px] font-semibold">
             Изменить
           </Link>
         }
       />
 
       <div className="bg-ton-white px-5 pt-4 pb-5 flex items-center gap-4">
-        <Avatar name="Влад" letters="В" size={72} />
+        <Avatar name="Денис" letters="Д" photo="/avatars/denis.jpg" size={72} />
         <div className="flex-1 min-w-0">
-          <div className="text-xl font-bold">Влад Тарасов</div>
-          <div className="text-ton-blue text-[14px]">@vlad_tar</div>
+          <div className="text-xl font-bold">Романов Денис</div>
+          <div className="text-ton-blue text-[14px]">@romanovd</div>
           <div className="text-ton-gray-500 text-[12px] mt-0.5">в сети</div>
         </div>
       </div>

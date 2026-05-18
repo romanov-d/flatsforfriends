@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import PWARegister from "@/components/PWARegister";
 import "./globals.css";
 
 const diatype = Inter({
@@ -16,6 +17,24 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Flats for Friends",
   description: "Аренда жилья без комиссии",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "f4f",
+  },
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#4DB8FF",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({
@@ -23,7 +42,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" className={`${diatype.variable} ${mono.variable}`}>
-      <body className="bg-ton-gray-50 text-ton-black min-h-screen">{children}</body>
+      <body className="bg-ton-gray-50 text-ton-black min-h-screen">
+        <PWARegister />
+        {children}
+      </body>
     </html>
   );
 }

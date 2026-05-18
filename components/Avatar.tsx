@@ -17,11 +17,24 @@ export default function Avatar({
   name,
   size = 40,
   letters,
+  photo,
 }: {
   name: string;
   size?: number;
   letters?: string;
+  photo?: string;
 }) {
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photo}
+        alt={name}
+        className="rounded-full object-cover flex-shrink-0"
+        style={{ width: size, height: size }}
+      />
+    );
+  }
   const grad = palette[hash(name) % palette.length];
   const text = letters ?? name.slice(0, 1).toUpperCase();
   return (

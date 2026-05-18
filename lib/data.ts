@@ -157,6 +157,7 @@ export type Chat = {
   id: string;
   name: string;
   avatar: string;
+  photo?: string;
   preview: string;
   time: string;
   unread: number;
@@ -170,6 +171,7 @@ export const chats: Chat[] = [
     id: "0",
     name: "Flats for friends",
     avatar: "f4f",
+    photo: "/logos/moscow.png",
     preview: "📢 5 новых объявлений по вашему запросу",
     time: "14:32",
     unread: 5,
@@ -179,6 +181,7 @@ export const chats: Chat[] = [
     id: "1",
     name: "Лиза (менеджер)",
     avatar: "Л",
+    photo: "/avatars/liza.jpg",
     preview: "Здравствуйте! Да, квартира свободна на показ завтра",
     time: "13:50",
     unread: 2,
@@ -189,6 +192,7 @@ export const chats: Chat[] = [
     id: "2",
     name: "Анна Соколова",
     avatar: "А",
+    photo: "/avatars/anna.jpg",
     preview: "Вы: Спасибо, договорились на 18:00",
     time: "вчера",
     unread: 0,
@@ -198,6 +202,7 @@ export const chats: Chat[] = [
     id: "3",
     name: "Дмитрий",
     avatar: "Д",
+    photo: "/avatars/dmitry.jpg",
     preview: "А депозит обсуждается?",
     time: "вчера",
     unread: 1,
@@ -208,6 +213,7 @@ export const chats: Chat[] = [
     id: "4",
     name: "Мария К.",
     avatar: "М",
+    photo: "/avatars/maria.jpg",
     preview: "Фото можно ещё? Кухню и санузел",
     time: "пн",
     unread: 0,
@@ -217,6 +223,7 @@ export const chats: Chat[] = [
     id: "5",
     name: "Артём",
     avatar: "А",
+    photo: "/avatars/artyom.jpg",
     preview: "Спасибо за объявление!",
     time: "пн",
     unread: 0,
