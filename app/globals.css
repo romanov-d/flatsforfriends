@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* TON brand palette */
+  --ton-blue: #4DB8FF;
+  --ton-blue-soft: #E8F4FF;
+  --ton-blue-dark: #2B9DE8;
+  --ton-black: #0F1011;
+  --ton-white: #FFFFFF;
+  --ton-gray-50: #F7F8FA;
+  --ton-gray-100: #EEF0F4;
+  --ton-gray-200: #DDE1E8;
+  --ton-gray-400: #9BA3AF;
+  --ton-gray-500: #6B7280;
+  --ton-gray-600: #4B5563;
+  --ton-green: #22C55E;
+  --ton-red: #EF4444;
+  --ton-amber: #F59E0B;
+}
+
+html, body {
+  background: var(--ton-white);
+  color: var(--ton-black);
+  font-family: var(--font-diatype), -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ton-blue: var(--ton-blue);
+  --color-ton-blue-soft: var(--ton-blue-soft);
+  --color-ton-blue-dark: var(--ton-blue-dark);
+  --color-ton-black: var(--ton-black);
+  --color-ton-white: var(--ton-white);
+  --color-ton-gray-50: var(--ton-gray-50);
+  --color-ton-gray-100: var(--ton-gray-100);
+  --color-ton-gray-200: var(--ton-gray-200);
+  --color-ton-gray-400: var(--ton-gray-400);
+  --color-ton-gray-500: var(--ton-gray-500);
+  --color-ton-gray-600: var(--ton-gray-600);
+  --color-ton-green: var(--ton-green);
+  --color-ton-red: var(--ton-red);
+  --color-ton-amber: var(--ton-amber);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+button { cursor: pointer; }
+
+/* Map mock pattern */
+.map-mock {
+  background-color: #E8F0F5;
+  background-image:
+    linear-gradient(135deg, transparent 48%, #D7E3EC 49%, #D7E3EC 51%, transparent 52%),
+    linear-gradient(45deg, transparent 48%, #D7E3EC 49%, #D7E3EC 51%, transparent 52%),
+    radial-gradient(circle at 30% 40%, #C9DFEC 0%, transparent 25%),
+    radial-gradient(circle at 70% 60%, #BFD8E8 0%, transparent 30%),
+    radial-gradient(circle at 20% 80%, #B8D2E5 0%, transparent 20%);
+  background-size: 80px 80px, 80px 80px, 100% 100%, 100% 100%, 100% 100%;
 }
